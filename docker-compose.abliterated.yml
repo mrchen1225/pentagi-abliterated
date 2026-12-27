@@ -1,0 +1,12 @@
+# PentAGI Abliterated Edition overlay.
+# Builds the patched backend from this checkout instead of pulling the upstream
+# image, while keeping every upstream service in docker-compose.yml unchanged.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.abliterated.yml up -d --build
+#
+services:
+  pentagi:
+    image: pentagi-abliterated:local
+    build:
+      context: .
+      dockerfile: Dockerfile
